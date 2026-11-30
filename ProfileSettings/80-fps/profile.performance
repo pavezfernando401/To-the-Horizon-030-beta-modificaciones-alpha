@@ -1,0 +1,17 @@
+{
+  "DegradedEnterFPS": 0.0,
+  "LowLodDistance": 1500.0,
+  "ParticleEmittersNumber": 100,
+  "ParticleFactor": 1.0,
+  "DesiredMinimumFPS": 40.0,
+  "TrailLengthFactor": 1.0,
+  "DisableShellDisplay": false,
+  "FaceCulling": true,
+  "BlockMeshLods": true,
+  "FrameRateCap": 80,
+  "VSync": false,
+  "SkipVehiclesOutOfSight": true,
+  "PerformanceProbe": false,
+  "MeshLodDistance1": 110.0,
+  "MeshLodDistance2": 220.0
+}
