@@ -1,0 +1,10 @@
+{
+  "_comments": "",
+  "name": "To the Horizon",
+  "version": "0.3.0",
+  "gameversion": "4.3.4.1",
+  "depends": [],
+  "conflicts": [],
+  "filename": "Source/DLL/0Harmony.dll,Source/DLL/ToTheHorizon.dll",
+  "workshop_id": 0
+}

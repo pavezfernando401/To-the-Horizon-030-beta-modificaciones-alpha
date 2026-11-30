@@ -1,0 +1,26 @@
+{
+  "FilenameOrUrl": "TTH Afterburner.obj",
+  "Source": 0,
+  "AlternateMeshForCollisions": {
+    "Reference": {
+      "Guid": "00000000-0000-0000-0000-000000000000",
+      "Name": ""
+    },
+    "IsValidReference": false
+  },
+  "DefaultMaterialForDisplayReference": {
+    "Reference": {
+      "Guid": "00000000-0000-0000-0000-000000000000",
+      "Name": ""
+    },
+    "IsValidReference": false
+  },
+  "XImportScaleFactor": 1.0,
+  "YImportScaleFactor": 1.0,
+  "ZImportScaleFactor": 1.0,
+  "ComponentId": {
+    "Guid": "c92f6a13-7b40-4e8d-a561-2d83f0b7e914",
+    "Name": "TTH Afterburner"
+  },
+  "Description": "Invisible marker for an afterburner flame. Its forward axis is the direction of the flame. Scale Z = length of the flame in metres, scale X = width in metres, scale Y against X = more or fewer shock diamonds. Paint it to colour the flame. Switch on 'Preview at full power' in the mod options to see the flame while building."
+}

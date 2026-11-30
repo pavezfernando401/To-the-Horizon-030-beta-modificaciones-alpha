@@ -1,0 +1,542 @@
+To the Horizon
+A comprehensive graphics and shader overhaul for From the Depths: volumetric clouds, reworked oceans, combat VFX, photogrammetry terrain, and main-thread optimization.
+
+VERSION 0.3.0 beta (October 2026)
+
+Remade clouds (with "Detailed clouds" on)
+- The small cumulus are drawn anew: spread over the sky (fewer than the game's cloud cover asks for; "Cloud amount
+  offset" adds or takes away), each one is born, grows, holds and dissolves on the weather's clock, and in a fresh
+  breeze they line up in streets along the wind. Now and then a towering cumulus rises among them
+- New option "Storm clouds": off leaves only the ordinary clouds, without the towering cumulus that rise now and then
+- New options: "Convection" (how often a towering cumulus rises among the small ones) and "Weather speed" (how many
+  seconds of weather pass in one second of play; 0 holds the sky still)
+- The haze's cloud shadows and the searchlight beams follow the remade clouds
+- Every cloud throws its own shadow: the small cumulus had none when taller clouds stood elsewhere in the weather
+- Thin cloud edges and wisps no longer break up into a dotted, flickering halftone
+- Clouds near the horizon no longer come and go in a lattice of dots, and the clouds stay smooth while the camera flies
+  (no more grain and square blocks in motion)
+- Smoke from fires, guns and explosions behind a cloud no longer shows through it
+- Clouds far behind a ship no longer spill over its masts, yards, rails and other thin parts
+- Towering clouds seen far off and zoomed in no longer show worm-like folds and terraces on their sides
+- Aircraft cut their tunnels through the towering clouds too (with the remade clouds only the small clouds' height
+  took them)
+- Sea fog: the game's mist lies on the sea as banks of fog with open water between them, at night and in the morning,
+  burnt off by the sun and thinned by the wind
+- Cloud edges along a ship's beams and masts no longer break into steps, standing still or with the camera moving
+- The sea seen from above shows more of the sky and the clouds in it (it was a dark, flat blue)
+- Missile smoke trails, contrails, exhaust flames, sparks, tracers, flares, chaff and dust behind a cloud are covered
+  by it (they showed through it, most of all through a cloud deck seen from above); the explosions' smoke already was
+
+Bug reports
+- Ctrl + Shift + B in the game (or "Make a bug report" under Troubleshooting in the options) puts a screenshot, the
+  game's and Unity's logs, this mod's settings and the graphics card, system and versions into one zip file in
+  Documents\From The Depths\TTH_BugReports, ready to attach where files can be sent. Your Windows user folder is taken
+  out of the paths, and the file's path is copied so it can be pasted into the file picker
+- The bug report and the log say when the game runs under Wine or Proton, and which version
+
+Video mode
+- A new video mode (F8; "Video mode" and its key under "Photo and video mode" in the options): cameras for recording a
+  battle while it plays on, with the game's interface hidden. The game is not paused or slowed and nothing in the
+  battle changes; the mod does not record: use OBS or the graphics card's own recorder
+- Cameras: a chase camera (behind, beside or in front, with an adjustable lag, level or banking with the vehicle), a
+  camera on board (nose, top, behind the tail, the wing tips, under the belly, each turret, or a block picked with the
+  mouse) that moves and turns with that part, looking ahead or back, a slow orbit, a fixed spot ahead of the vehicle
+  that watches it go past and moves on by itself, a free camera, and a camera behind a missile in flight (the newest
+  one, or each one the vehicle launches)
+- 1-6 or Tab switch cameras, [ and ] the vehicle, Z and X the place on board or the chase angle; it can also cut
+  between shots by itself every few seconds
+- Field of view, tilt and a mild hand-held shake; the photo mode's exposure, contrast, saturation, colour filters,
+  vignette, grain and colour fringes on the live picture, and letterbox bars (2.39:1, 2:1, 1.85:1, 16:9). With the
+  look left neutral the picture costs nothing extra
+- H hides the panel and the mouse pointer for recording
+- In the missile camera Z and X go through the missiles in flight one by one ("< missile" and "missile >" on the
+  panel, with which one of how many), a left click on a missile on the screen follows it, and when the followed
+  missile is gone the camera goes on to the one nearest to where it ended (the vehicle's own first) instead of holding
+  there; "Go on to the next missile" switches that off. Moving from one missile to the next keeps the chosen distance
+- W A S D and Q E steer the camera in every shot (round the vehicle or missile, nearer and further, lower and higher;
+  Ctrl faster), the mouse's aim eases in and out instead of following each step of the hand, and the free camera
+  speeds up and slows down smoothly
+
+Compression heating, remade
+- The glow now follows the shape of the vehicle: it gathers on the nose and the leading edges, streams back along the
+  hull in ribbons and wraps round it in a shock layer that stands off the nose at lower speed and hugs it faster
+- A glowing tail, sparks and burning fragments trail behind a vehicle in the hottest part of the heating
+- The thinner the air, the longer and bluer the glow; it still starts at 350 m/s
+- Far away a heated vehicle is a glowing dot; the detail grows as it comes closer, so many heated vehicles at once
+  stay cheap
+- Compression heating no longer needs the maneuver vapour to be on
+- The glowing gas round a heated vehicle follows its outline from every angle, with no hard shell, rings or caps
+- The heating shows at any height again (only not under the sea)
+
+Afterburners, remade
+- A salmon core turning pink and violet towards the tip, a blue-violet rim and a long row of soft shock diamonds; two
+  plumes side by side no longer burn out to white; much cheaper to draw. At military power the flame is faint
+
+Missile rocket motors
+- A burning rocket motor is a light source by day and night: it glows, lights the smoke behind it, its launch cloud,
+  the launcher's hull and the sea under it. Several motors close together share their light, so a salvo stays cheap.
+  "Flame light" sets how strong it is
+- New rocket flames from launch photographs: the solid rocket's long flame is pale cream at the nozzle going pale
+  yellow and light orange towards its end, with its smoke growing out of its back half without a break; the reduced-smoke plume is a slim peach plume like a small,
+  sharp afterburner, with a row of bright white shock diamonds
+- The flame starts at the back of the missile as drawn, so a mimic with a closed tail no longer hides it, and a mimic
+  shorter or slimmer than its missile gets a flame of its own size right at its tail. New slider in the missile editor:
+  "Flame start" moves it further back or forward in 0.05 m steps
+- A missile whose design switches its thruster's own flame off still gets the chosen rocket flame (before, only its
+  glow and its smoke showed, the smoke starting well behind the missile)
+- A missile leaving a vertical launch cell in a hull, or a launcher standing on the deck, blows its launch cloud out
+  over the deck from where it leaves the ship (it was thrown back down into the hull, where the ship hid it)
+- In a big salvo every missile glows: each motor gets its own glow (up to 64 at once; before, only 16 glows were shared
+  out and the rest of the missiles looked dead or had a glow floating between them). The few real lights that light the
+  ships and the sea fade in and out over a fraction of a second and stay with the same missiles instead of hopping
+  between missiles at about the same distance
+- The game's own small white engine light no longer shows on the nearest few missiles only: missiles drawn with this
+  mod's flames are lit by the mod alone, all the same way
+
+Flare smoke and small dust
+- A flare's smoke trail is soft and continuous instead of a string of hard white balls: each puff thins out as it
+  swells, the trail widens as it ages and drifts with the wind, and it is shaded by the sun like the explosions' smoke
+  instead of glaring white
+- The small dust behind wheels and tracks has the colour of the big dust trail beside it (it was far too bright)
+- Both cost less to draw: a third fewer flare puffs, and each puff covers less of the screen
+- A sticky flare still riding the missile that carries it no longer draws a tongue of flame behind the missile or a
+  trail of flare smoke beside the missile's own exhaust; once the missile drops it, it burns and smokes as before
+- At night a flare lights its own smoke trail for a few seconds behind it, so the trail shows in the dark
+- The game's orange glow round a sticky flare is off (the mod draws the flare and its light; that glow had stayed on)
+
+Contrails
+- Contrails form only while the aircraft flies through cloud (overcast, a storm, fog), not across a clear sky
+
+Explosions, smoke and fires
+- When more explosions are on the screen than the "Explosions at once" limit allows (it comes down by itself while the
+  frame rate is low), the faintest one fades out over half a second instead of vanishing in one frame: in a salvo's
+  hits the fire and smoke of the first hits used to disappear a few seconds later. The same for gun smoke and ground
+  dust, launch and decoy clouds, and the smoke in the sea's reflection
+- An explosion that has burnt out gives its place back at once instead of holding it for six seconds
+- The limits on explosions and fires at once come down only when that helps the frame rate (the graphics card falling
+  behind, or the effects' own work being large); in a salvo that holds the processor back they stay as set. When room
+  has to be made, explosions off the screen and the faintest go first
+- Chaff and flare smoke no longer vanish in long battles: smoke still in the air is never overwritten by new smoke
+  (room for twice as much); when it fills up, new chaff fibres are thinned instead
+- Up to 160 missile smoke trails at once instead of 64, as many as the frame allows; when they are all taken, the oldest
+  finished trail fades out to make room instead of a new missile going without one
+- A missile's smoke trail now reaches the point where it hit (its last stretch was dropped)
+- Smoke trails far away no longer wriggle as they fly
+- When very many smoke trails are up at once, far smoke is thinned out first instead of whole trails going missing
+- Fires on ships no longer blink out and back when the camera turns or when more ships burn than are drawn: they fade
+  out and in. A ship that is destroyed leaves its fires burning out over a second
+- The light of hits on a ship no longer goes dark the moment new hits come in elsewhere: hits close together share one
+  light, the brightest and nearest in view get the lights, and they fade out instead of switching off
+
+Performance
+- Missile salvos cost less on the processor: the game's own missile smoke particles no longer run underneath this
+  mod's missile smoke (tens of thousands of particles in a big salvo), the game no longer restarts the hidden missile
+  flame on every physics step, and smoke trails, explosion smoke and sparks off the screen are no longer built
+- "Adaptive cloud quality" reacts sooner with a storm cloud in view or in rain: below about 55 frames a second instead of
+  45, and it goes back only once the frame rate would hold at full quality, so it no longer switches back and forth
+- The first battle after loading a map no longer stutters at the first missile, the first hit and the first explosion
+  light on the sea: the mod draws each of its effects once while the map loads (the graphics driver prepares a shader
+  the first time it is drawn)
+- Three new options make the remade clouds cheaper, each on by default (off gives the old picture and cost): "Fog and
+  rain grid" works out the sea fog on a coarse grid over the view and marches the clouds from their base when only fog
+  lies below; "Cloud light cache" keeps the shade of the towering clouds in a block of the sky round the camera;
+  "Storm shape cache" works out every frame where the towering cumulus can be at all, so their shape is no longer
+  worked out in the empty air round them (the same picture, cheaper close to one). They save the most in sea fog and
+  close to the towering cumulus
+
+Language
+- The Korean text is reworded throughout (158 lines): clearer wording and the same terms everywhere
+
+Fixes
+- Searchlight lamps glare far less: about two and a half times softer for an ordinary lamp and four times for the
+  brightest; the glare is sized on the screen, so zooming in no longer blows it up, and it shrinks with distance (a lamp
+  kilometres away no longer looks as big as one close by). Lamps set brighter than 1 brighten their beam less
+- Looking into a searchlight's beam (as the ship it lights sees it) no longer whites out the screen: the lamp's glare
+  and the light its beam throws towards the camera are two to three and a half times softer there
+- Multiplayer: on a client, ships float on the game's own waves as on the host (the mod's waves were used for a
+  client's buoyancy; they are meant for single player only)
+- Ready for the game's next version: the frame-rate shortcuts that do part of the game's own work (skipped empty
+  updates, the vehicle mesh walk, the play area, the breadboard checks, quicker block loss, more worker threads) and
+  the places where the mod's sea and terrain stand in for the game's first check that the game's code is still the one
+  they were written for. Where it has changed they step aside and the game runs its own code there, so after a game
+  update the mod does not get in the way of how the game plays; the log says which stepped aside
+
+VERSION 0.2.6 beta (October 2026)
+
+New options
+- Searchlights: "Beam brightness" (the beams in the air), "Lamp glare" (a lamp pointing at the camera) and "Widest beam
+  cone": only spot lights with a cone this narrow or narrower get a beam, so narrow searchlights keep theirs and wide
+  flood lights can go without (pick per light by its cone angle in the game). Beams and glare are fainter by default
+- How opaque the smoke is, by kind: "Fire smoke opacity", "Gun smoke opacity", "Dust opacity" (wheels and tracks, gun
+  blasts, hits on the ground) and "Explosion smoke opacity". Only the smoke thins: flames, fireballs and muzzle
+  flashes stay as they are
+
+Fixes
+- Compression heating blinked near 2000 m/s and vanished above it: anything that fast was taken for a vehicle that
+  had been moved. A moved vehicle is now told by a sudden jump in its speed, and the glow follows the speed smoothly.
+  Contrails no longer break up at high speed in wet air
+- An aircraft pushed over hard (negative g) grew its vapour on top of its wings. The vapour now forms under the wings
+  while it is pushed, and the vortices at the wing roots stay away
+- Seen from above the cloud base, the cloud deck was laid over the game's lasers, particles and glass in front of it.
+  The sea now draws the clouds between itself and the camera, so everything drawn after the sea stays in front
+- Afterburner flames and the compression heating shone through smoke in front of them at full strength; smoke
+  between them and the camera now dims them
+- Under a graphics API the mod's shaders cannot run on (OpenGL, Vulkan or Metal: the game's Linux and Mac builds, or
+  -force-vulkan) the sky could go black. The mod's shaders are left out then, the game's own looks are shown and a
+  note at the top of the options says so. On Linux, run the Windows version through Proton
+- The development copy of the mod says "DEV" in the mods list and at the top of its options
+
+VERSION 0.2.5 beta (October 2026)
+
+Ground battle
+- Less dust behind wheels and tracks: fewer, smaller puffs that settle sooner, and a vehicle throws up only so much
+  however many wheels and track links touch the ground (a tank's tracks counted as a dozen wheels). The rolling cloud
+  behind a fast vehicle is thinner and shorter
+- The dust a gun's blast lifts off the ground is a little thinner and settles sooner
+- Driving close behind or through dust no longer drags the frame rate down: dust right round the camera fades away
+  instead of filling the screen, and a dust cloud close by is drawn at half resolution like a big explosion
+- A missile launched close to the ground (with any exhaust look but Vanilla and Jet) blows the ground's dust out along
+  the ground first, mostly the way its blast points; its white smoke rolls in over it a moment later and stays longer.
+  Under the "Blast dust" option
+
+Sky
+- A new star field above the air
+- With "New sky and sun" off the game's own sky is shown (it was an older sky of the mod's)
+- High-altitude look: near the top of the climb the horizon was a white wall several degrees high that the bloom made
+  blinding. Now the planet's rim carries a band of air as photographed from the stratosphere: pale blue right at the
+  rim, deep blue above it fading into black space, warm on the side towards a low sun. Past the rim the sea and the
+  cloud deck are no longer drawn, so the stars run on down into the band, and parts of a vehicle seen against it are
+  no longer blacked out. The haze over the world seen from up there is bluer
+- In space the glow (bloom) grows a little stronger: the sun, sunlit hulls and the band of air glow against the black
+  sky (follows "Glow (bloom) boost"; 0 leaves the game's bloom as it is)
+- Seen from above the clouds, glass on a vehicle no longer has the cloud deck far below painted over it
+
+Sea
+- The waves are worked out anew on the graphics card, in far fewer passes a frame; the sea looks as before
+- With "New sea look" off the sea is one plain blue lit like a matt surface, with the sky mirrored on it; switching
+  the option no longer needs a restart of the game
+- Seen from under the water, the sky shows through the surface overhead and the water mirrors itself further out
+- The foam of the wakes and the surf has a new web
+- Light from flares, fires and explosions on the water is drawn anew
+- The "Classic wakes" option is gone: the simulated wakes are the only ones
+- The sea's reflection is drawn once the game has handed over every vehicle for the frame, so vehicles that appeared
+  after the start of a session show in it too
+- "Reflections: sky only" (was "Reflections off") says what it does: the sea still mirrors the sky
+- Smoke, launch clouds, trails and exhaust flames low over the water no longer show through the crest of a wave in
+  front of them
+- A cloud's shadow on the sea takes away only the sunlight on the water, not the sky it mirrors: at a low sun it is a
+  faint patch, no longer a black one
+
+Forests
+- The forests are worked out anew: the same trees and rocks in the same places, drawn the same way. They stand on the
+  heights of the game's own terrain, worked out on the graphics card from the map's own settings
+- The forests' models are in Models\Forest, listed in Models\Forest\kinds.txt (one kind a line); .treeinfo files are no
+  longer read
+
+Land
+- The quadtree terrain ("Use Quadtree Terrain") is drawn anew by the mod itself: the whole map's land out to the
+  horizon on the heights of the game's own terrain, worked out on the graphics card from the map's own settings, so it
+  has the very shape the ships and bases stand on. Close by it has every point of the game's terrain; further out it
+  gets coarser in steps that blend into each other as the camera moves, with no seams between them. It always has the
+  photo ground (beaches, cliffs seen from the side, relief) and the forests painted on it. Its options are now "Ground
+  normal maps" and "Biome edges"; "Parallax" and the heightmap resolution are gone
+- The mod no longer changes the game's own terrain: the two changes the original made to it whether the quadtree
+  terrain was on or not (other numbers for its fine detail, and a cap on its resolution) are gone, so the islands
+  have the game's own shape again. Bases and vehicles placed on the ground with an earlier version may sit a little
+  differently
+- The land beyond 3.7 km (with the quadtree terrain off) is drawn anew from the whole map's heights, coloured by each
+  place's biome and height; with Photo ground on it takes the ground photos' colours, with rock on steep slopes, so it
+  matches the ground close by. Near and under the sea it takes the sea bed's colour
+
+Performance
+- Big battles take less of the main thread, the part of the computer that holds the frame rate in a battle:
+  - While the frame rate is under about 42, the sea's reflection is drawn again every third frame instead of every
+    second, and small parts of vehicles far off drop out of it sooner
+  - The sea's reflection no longer draws shells, debris, the game's own smoke, shield bubbles and other small effects
+    (the mod's own smoke and fire still show in it), nor the game's rain, mist and snow
+  - The light on the smoke of explosions, gun blasts, dust and fires is worked out many times faster
+  - With "Skip drawing what the camera cannot see", parts of vehicles off the screen are also left out when their
+    shadow falls off the screen too (before, everything near enough to throw a shadow was drawn)
+- In rain the clouds cost less: under a closed sky they are worked out at a somewhat lower resolution
+- New option "Adaptive cloud quality" (Volumetric clouds, on): while the frame rate is under about 45 and the graphics
+  card is what holds it back (a missile salvo, a thunderstorm filling the view), the clouds are drawn at a lower
+  resolution, the sea's reflection leaves out far smoke and the smoke trails go to half resolution, until it is back
+  above about 57 or the graphics card is no longer what holds it back. When the processor is what holds it back,
+  nothing changes
+- Salvos of missiles cost far less: their smoke trails go to the graphics card as one short record for each stretch
+  instead of a mesh built anew every frame (with the new shader bundle; with an older one they are built as before),
+  the light on explosion smoke is worked out every third frame once the fireball has formed, and when the sky is full
+  of smoke trails while the frame rate is low they are drawn at half the resolution. Far smoke trails (beyond about
+  2.5 km) are made of half as many stretches, and explosions far off throw no sparks. Of the game's own lights on
+  missile motors only the nearest few stay on (the game gives every missile in flight one, always drawn per pixel),
+  of the vehicles' jet engines the nearest eight, and at most eight explosions light their surroundings at once
+- Smoke seen close by costs far less on the graphics card: explosions, gun smoke, dust, decoy clouds and the smoke of
+  fires now work out only the puffs each line of sight passes through, and skip the empty air between them, with the
+  same look. When smoke fills the whole screen while the frame rate is low (or on the Potato preset), it is drawn at a
+  quarter of the resolution instead of a half
+- New, experimental, on by default (switch either off if anything looks wrong):
+  - "Keep vehicle pieces standing" (Game performance): the vehicles' mesh pieces stay in the scene and only move with
+    their vehicle, instead of being handed to the camera one by one every frame; the graphics engine then sorts out
+    what is in view and what throws a shadow on its own worker threads. Special build views, the game's second camera
+    and aircraft with "Wing flex" are drawn the game's way as before; works with the mod's sea only
+  - "Reflections from the screen" (Sea reflections and refraction): what the water mirrors is read off the picture
+    already on the screen, and the sea's reflection camera draws only the sky; what is off the screen does not show in
+    the water. Needs the new shader bundle: with an older one the option does nothing and the reflection camera keeps
+    drawing everything
+- The Game performance table's title shows which graphics interface the game runs on (Direct3D11 unless the game is
+  started with -force-d3d12 in Steam's launch options; the mod cannot switch it, the game picks it before mods load)
+- The performance probe's report: the mod's total no longer counts the smoke's parts twice, the first window counts
+  only its own ten seconds, and it says how often the sea's reflection was drawn
+
+Other
+- Should one of the mod's shaders be missing, that part of the mod is simply off and the game's own sky, sea or land
+  is shown
+- The game no longer reports a failed start-up task (the star field generator, "BootTaskSpaceBox") with the mod on
+- Marked for game version 4.3.4.1
+- The mod's files have new names: the DLL is now Source\DLL\ToTheHorizon.dll, the asset bundles in AssetBundles\win
+  start with tth_, and the two decorations are "TTH Afterburner" and "TTH Vapor Emitter" (vehicles that carry them
+  keep them). Delete the old To the Horizon folder before unpacking this one: files left over from an older copy
+  would clash with the new ones
+- The settings file in the player profile has a new name too, and many options have new names (the sea's detail,
+  reflection and wake options, the forest options, the game fog and others): those start at their defaults once
+- Several option texts are worded anew
+
+VERSION 0.2.2 beta (October 2026)
+
+Ground battle (a new "Ground battle" table in the options)
+- Muzzle flash and gun smoke: a flash of flame at the muzzle that tears apart as it cools, and a cloud of round
+  billowing smoke thrown out ahead of the barrel that slows, swells and drifts with the wind; a muzzle brake blows
+  smoke out to the sides too. Made of the same soft lobes as the volumetric explosions (after Tactic's AlphaSoar
+  effects); far away the game's own flash stays. The flash is big and lasts about a fifth of a second: a white-hot
+  core, a reddish disc a little way out and then the big ragged fireball further out, as filmed on real guns; the
+  pressure wave runs out from the muzzle as a ring of bent light, and the smoke from the bore follows a moment later
+- Blast dust: a gun firing close to the ground lifts a low ring of dust that rolls outwards and hangs in the air,
+  most of it the way the gun points. A big gun's blast also shakes dust off its own vehicle and lifts it off the
+  ground all round, behind the vehicle too
+- Over the sea the blast of a cruiser's guns and bigger reaches the water from high above it: a veil of spray rolls
+  out over the water, and the water pressed down springs back as rings (with the simulated wakes). A destroyer's
+  5 inch only does this when its muzzle is almost on the water
+- Hits on the ground: a ring of dust lifted by the pressure wave (after Tactic's ground effects), earth thrown
+  straight up that hangs and spreads, flying clods and a crater left in the ground. Explosions on land now spread
+  over the ground the way the ones on the sea spread over the water
+- Track and tyre marks that follow every turn: the cross bars of track shoes, the tread of tyres, darker on soft
+  ground and where they skid; they fade after a while ("Marks last")
+- Dust behind wheels and tracks, more the faster they go: powder snow on snow, little on rock, less in the rain
+  ("Dust amount"). A vehicle driving fast leaves a long rolling cloud of dust behind it that swells, drifts with the
+  wind and settles over several seconds
+- Photo ground: the terrain is covered with real ground photographed and scanned (Poly Haven, CC0) in place of the
+  game's painted textures: beach sand, grass, moss and rock, desert sand, dry stony ground, snow fields and burnt
+  ground by biome, real rock faces on the cliffs, each tiled about as large as it was photographed ("Photo ground").
+  The terrain gets a shader of the mod's own: cliffs are covered from the side so the rock is not stretched into
+  streaks, the photos do not repeat as a grid seen from the air, and the ground has relief (normal maps)
+- Grassland islands are green: their low ground was beach sand and their hills dry khaki grass, so from the air they
+  looked like desert. Now meadow grass, grassy upland and grass among rocks, with a sand beach along the shore
+  (every biome gets a beach below about 2.5 m). Snow islands are snow from the shore up (their low ground was bare
+  brown earth)
+- The far terrain beyond 3.7 km takes the colours of the photo ground (each biome's own, rock on steep ground)
+  instead of the original's flat beige and green, which showed at a distance over the photo ground
+- Photo ground on the quadtree terrain too ("Use Quadtree Terrain"): it has a shader of its own now with the same
+  photos, the beaches, the cliffs seen from the side and the relief, out to the horizon (before, the quadtree terrain
+  covered the photo ground with its own painted textures)
+- Vehicles without wheels or tracks leave dust and marks too: anything that touches the ground and moves along it
+  (a hull scraping, rubber feet on pistons pushed by thrusters, a crashed aircraft sliding) drags a scuffed band
+  and throws up dust where it touches
+
+Tracers, searchlights, flares and chaff (a new table in the options)
+- Glowing tracers: an advanced cannon shell with a tracer module glows, a white-hot point in the tracer's colour with
+  a short bright streak behind it and a soft glow, bright enough for the bloom; it stays a visible point however far
+  away it is, as a real tracer does at night
+- Searchlight beams: a switched-on spot light draws its beam in the air like a real searchlight, a shaft of light
+  thousands of metres long ("Beam length") that widens and fades, stronger in rain and storms, blinding when it
+  points at the camera. A cloud in its way stops it and lights up where the beam enters it, and a beam behind a cloud
+  is hidden. What the light lights up and spots in the game is unchanged
+- Flares and chaff: a missile's sticky flare burns white-hot (a flash as it lights, a glow, a short flame, a light
+  on what is near) and leaves a trail of white smoke that drifts off with the wind; the game's own particles are
+  stopped. A working chaff emitter, which showed nothing before, throws up puffs of chaff: a small grey pop and a
+  cloud of fibres that sinks about a quarter of a metre a second, drifts with the wind and glints in the sun.
+  Decoying and confusing are unchanged
+- Decoy looks in the missile editor: a design with a radar target simulator (the missile's chaff) or a sticky flare
+  gets drop-downs in the missile editor, below the parts, that set how they look and how big (x0.5 to x3). Chaff:
+  automatic (by the missile's size), none, aircraft chaff (small puffs of chaff along the way while the simulator
+  works) or a ship's decoy cloud (the round flies off and bursts when the simulator starts, at least a second after
+  launch, into a big white cloud some 50 m across, lit through by the sun like the smoke of the explosions, with
+  streamers of chaff hanging from it; the cloud stays for a minute or more). Flare: the standard flare or a ship's
+  decoy cloud (the round flies off and bursts when its flare lights, at least a second after launch, into the same
+  cloud and a spray of burning pellets falling away on trails of smoke, in place of the flares' own look). The choice
+  is kept by the mod, not in the blueprint, so designs load and play the same without the mod and in multiplayer;
+  decoying is unchanged
+- Exhaust looks in the missile editor: a design's engine can look like a solid rocket (a bright flame, a thick white
+  trail of smoke that widens, drifts with the wind and lingers, and a cloud round the launcher as it leaves), a
+  reduced-smoke or smokeless rocket, a ramjet (an afterburner plume), a jet (only the shimmer of the hot exhaust) or two
+  stages (a rocket for the first 3 seconds, then a ramjet). The game's thin trail goes for these. Kept by the mod, not in
+  the blueprint
+
+Trees (the "Trees" option)
+- New trees and rocks made from photographed leaves, needles and bark and scanned boulders (Poly Haven, CC0) in
+  place of the original's models: two kinds of broadleaf and a pine on grassland, pine and fir on snow, palms on sandy
+  shores, burnt trees on lava, and boulders on every biome, most on steep and rocky ground and down to the beach.
+  Far away a tree becomes pictures of itself rendered from three sides and from above, so forests hold up seen from
+  an aircraft too; rocks keep a real (simpler) shape at any distance and are drawn up to 1.5 km
+- Forests are as dense as "Tree density" asks within 1.5 km of the camera whatever the "Tree render distance";
+  beyond it a lighter set of trees carries the forests to the horizon, blending in where the near ones end
+- "Tree size" 2 is the trees' real size
+- Trees no longer need the quadtree terrain: they stand on the heightmap the mod works out from the game's own
+  terrain, so they grow on the game's terrain (with Photo ground) too
+- Forests instead of scattered dots: woods with soft ragged edges (more than half of the grassland, less of the snow,
+  palms only near the shore on sand), the trees spaced by the size of their crowns ("Tree density" now sets how
+  closely they stand), groves of one kind, a few lone trees in the open, none on steep slopes or on the beach
+- Forests read as one mass from afar: the ground under a forest is darker (the forest floor in the trees' shade,
+  where their shadows are no longer drawn), and further out a forest seen from above, made from the mod's own trees,
+  is painted on the ground, so the trees stand on a closed canopy instead of dotting a sunlit meadow. Only with
+  Photo ground on (its terrain shaders paint it), on the game's terrain and on the quadtree terrain
+- Lone trees in the open and boulders are as many per square kilometre near the camera as far away (near the camera
+  there were about ten times too many lone trees)
+- Forests cost less: trees are drawn for the game's camera only (the reworked sea's reflection drew every tree again,
+  several milliseconds a frame near forests, so trees are no longer mirrored in it), and parts of the forest out of
+  view or out of range are no longer handed to the graphics card at all
+- Simple tree shadows (option, on): trees near the camera cast their shadows from their simple far picture instead
+  of from every leaf, so their shadows cost a fraction of what they did and look almost the same
+- Leaves and far trees are drawn as shapes cut round the leaves instead of whole squares: about half the pixels to
+  shade for every tree, the same picture
+- No more hitch when the forest round the camera is made anew as it moves (every 1.5 km)
+- The graphics presets also set the trees (how far the full models and the trees reach, simple shadows); Potato turns
+  photo ground off (its photos take video memory a 2 GB card does not have to spare)
+- Trees keep their full crowns far away (the leaves are read at the detail the distance needs instead of breaking up
+  into a few dark specks), sway in the wind (harder in a storm sea), let the sun shine through their leaves when it is
+  behind them, and each is a slightly different shade
+- Distant trees really turn into billboards at the "Tree LOD distance" and stop at the "Tree render distance" (before,
+  every tree was drawn as the full model however far away it was), and billboards beyond the shadow distance cast no
+  shadows: forests cost much less
+
+Explosions on and under the sea
+- Explosions under water are stronger: the surface first heaves up into a white dome and a taller, fuller column of
+  spray bursts out of it ("Water columns"). One too deep for a column comes up as a wide boil of white water; one
+  under a ship throws white water up both sides of it, and a big one's gas bubble jets up through the middle of the
+  ship a moment later (before, these two were left to the game and showed next to nothing)
+- With the simulated wakes the sea answers too: the surface heaves and springs back as rings, and the water that falls
+  back boils white and leaves a patch of bubbles that lingers
+- Blasts push the sea itself instead of drawing a ring on it: under a big gun's blast, and round an explosion on or
+  under the water, the sea's own waves are pressed flat and the water pushed out runs away as a smooth swell; the
+  waves come back as it passes
+- Seen from under water (hunting a submarine): the explosion's gas bubble flashes, swells and pushes the water away,
+  collapses and swells again, smaller, a couple of times while it rises, each collapse sending out a pressure pulse
+  and tearing off a froth of small bubbles, and then breaks up into a white cloud of bubbles that rises to the surface.
+  Its wall is rough and rippled, a silvery mirror where the view grazes it with the smoky gas showing through where it
+  is seen straight on, as in high-speed films of real ones; over a shallow one the surface seen from below turns milky
+  for an instant. Before, the game's own effect was shown
+
+Language
+- The new options have Korean lines too, written in the same style as the rest of the Korean text
+
+Fixes
+- Dust from the ground no longer looks as if it glows
+- High up (above the clouds and in space) a vehicle seen against the horizon is no longer washed over by the bright
+  band of air along the planet's edge
+- Wing flex bends aircraft only: tanks and ships bent too (a tank's bumps and a ship's pitching were read as load,
+  and their mimics and decorations went soft)
+- No more glowing white outline round a vehicle in dust, smoke, explosions or vapour: the half-resolution picture of
+  these is now joined to the screen by depth, so it no longer bleeds a few pixels past the vehicle's edge
+- Tracers, flares and burning fragments that go into the sea no longer glow on through the water: seen from above,
+  they are hidden below its surface
+- Flare smoke, chaff and dust no longer look washed out or cut off where they stand against the sky near the horizon
+- Explosions, water columns, gun smoke, dust, fires on burning vehicles, flare smoke and decoy clouds over the sea now
+  show in its reflection
+- A salvo of flares no longer drags the frame rate down: the nearest flare lights up what is round it, the next few
+  only lightly, the smoke trails are made of fewer puffs that look as thick, and a light near the sea (a flare's or the
+  game's own) no longer makes the whole sea be drawn over again
+- A salvo of missiles with ship decoy clouds or smoky exhaust no longer drags the frame rate down: clouds that go up
+  together in the same place become one thicker cloud, and only the nearest few carry the hanging streamers. These
+  clouds are also no longer lit almost white in a low sun
+- "Flare and chaff smoke opacity" (options, "Tracers, searchlights, flares and chaff"): how thick the smoke of flares
+  and chaff is drawn, the ships' decoy clouds too, from none to twice as thick
+
+VERSION 0.2.1 beta (October 2026)
+
+Language
+- Korean: with the game's language set to Korean, this mod's options screen, its photo mode panel and its line in
+  the mods list are in Korean too (in the game's own Korean words); other languages keep English
+
+Performance
+- Detailed clouds cost much less inside and next to big clouds: once the view through a spot is mostly blocked by
+  cloud, what lies deeper is worked out roughly (it hardly shows). Inside a cloud about half the work, the picture
+  the same
+
+Fixes
+- Options that had gone missing from the options screen are back: the frame rate cap, the two probe switches,
+  Classic wakes, Bow spray, Storm sea, Wake holes and Wake vortices in clouds, and 0.2.0's Detailed clouds, Light
+  shafts and Light shaft strength (their tables had filled up)
+
+VERSION 0.2.0 beta "Above the Clouds" (October 2026)
+
+Sky and clouds
+- Detailed clouds (option, on): heaps of rounded turrets instead of smooth domes, crisp edges with fine curls,
+  sunlit sides that glow and shaded sides that go blue-grey, gold rims and dark bodies against a low sun; anvils
+  shade the towers beneath them. Long steps through clear air and short ones inside cloud, so the cost stays close
+  to the old clouds at the same quality
+- Shafts of sunlight through the gaps between the clouds (options "Light shafts", "Light shaft strength")
+- High-altitude look: above the cloud tops the horizon sinks and bends like the edge of a planet, with a thin
+  bright band of air along it
+- Glow (bloom) boost: the game's own bloom made stronger where it already glows (the sun, sunlit cloud edges,
+  flames, explosions)
+
+Performance
+- The empty mesh pieces of vehicles are no longer walked through every frame (option "Skip empty mesh chunks"):
+  most of the pieces of decorated aircraft and of ships with many turrets or spin blocks are empty
+- Breadboard parts no longer leave garbage in memory each time they run (option "Breadboard checks without
+  garbage"): fewer pauses for the game to clean up on vehicles with big breadboards
+
+Fixes
+- Blueprints loaded by a blueprint spawner no longer catch fire; a wreck that is repaired back to life puts its
+  fire out
+
+VERSION 0.1.0 beta (October 2026)
+First version under its own name. Still a beta: expect rough edges, and send screenshots and logs when something looks wrong.
+
+Sky and weather
+- Volumetric clouds: towering cumulonimbus, cumulus and thin stratus at different heights, with their shadows on the sea
+- New sky and sun; the light on hulls and sea follows the sky at sunrise and sunset
+- Distance haze, lens flare, rain and cloud drops on the camera lens
+- Aircraft cut wakes through the clouds they fly through
+
+Sea
+- Reworked sea colour: dark and clear looked down on, a mirror of the sky at a flat angle, a broad path of sunlight
+- Waves travel instead of bobbing in place. A long swell in bands with one period leads, with a lower chop between
+  its crests (option "Long swell"; off gives the shorter, crossing waves)
+- Wind ripples out to the horizon that mirror the sky and glitter in the sun, rougher in gusts and on the crests,
+  softer reflections in the distance
+- Shallows: the swell grows as it feels the bottom, breaks over banks and runs up the shore with each wave; the
+  bottom wobbles under the ripples and sunlight plays on it in caustics
+- Ship wakes simulated anew: every wavelength runs at its own speed, so the Kelvin V (19.5 degrees, bow and stern
+  waves, transverse waves) forms behind any ship at any speed, bends with its turns and mixes with other ships'
+  wakes; white water at the bow and where crests break, churn behind the stern fading into a long pale track with
+  lace foam, and the long smooth band of the turbulent wake. A bow driven into a wave throws up waves and white water. The wakes no longer vanish when the world
+  origin moves. Lighter than the older simulation (option "Classic wakes" brings it back)
+- Waves part at the hulls instead of running through them
+- Storm sea: in really high seas a spray haze over the water far out (option "Storm sea")
+- Bow spray when a bow buries itself in a wave (experimental, off by default)
+
+Aircraft
+- Manoeuvre vapour: wing-tip trails, vapour over the wings, the transonic cone, contrails behind the engines
+- Afterburner flames with shock diamonds, their light and the heat shimmer behind them
+- Compression heating at high speed: glowing nose and leading edges, a plasma sheath and sparks (options under
+  "Compression heating and wing flex")
+- Wing flex under load, for wings of ordinary blocks as well as decorations and mimics (experimental, off by default)
+
+Combat
+- Volumetric explosions with sparks, burning fragments and water columns
+- Fires on ships and aircraft as volumetric flames and smoke that merge as they grow; shot-down aircraft go
+  down burning
+
+Photo mode
+- Orbit and free camera, depth of field, long exposures up to 30 s, colour, vignette and grain, watermark (F10)
+
+Performance
+- Graphics presets (Quick settings at the top of the options): Potato for cards like a GTX 1050 with 2 GB, Low,
+  Medium, High, Ultra; a light version of the sea and very low cloud quality for weak cards
+- Work spread over more threads, lighter wakes and vapour, a frame cap option
+- Vapour quality setting, adaptive vapour quality and half resolution up close for weaker cards; fires that fill
+  the screen drawn at half resolution
+- Less work on the game's own main thread: parts of ships off the screen are not handed to the camera, the area
+  in play is worked out once a frame instead of twice, and empty per-part updates of turrets, spin blocks and
+  pistons are left out (options in Game performance)
+- The performance probe also shows what inside the breadboards costs, by kind of part and by vehicle

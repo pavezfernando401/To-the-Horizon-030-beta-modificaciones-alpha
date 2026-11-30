@@ -1,0 +1,26 @@
+# To the Horizon: the kinds of tree and rock the forests are made of, one a line:
+#     folder          what   biomes   scale   reach
+# folder: its folder here, with near.obj (every leaf) and far.obj (the far model), each with its pictures
+#         <name>_colour.png (colour, opacity in alpha) and <name>_normal.png (normal, light through the leaves in alpha)
+# what:   tree, or rock (a rock stands on every biome, does not sway and keeps a real mesh far off)
+# biomes: where a tree grows, by number, several with commas: 1 grassland, 2 sand, 3 snow, 4 lava ( - for a rock)
+# scale:  the model's size at the default tree size (the models are in metres: 1.43 is their true size)
+# reach:  its own render distance in metres (left out: the forests')
+# The trees and rocks are made from Poly Haven's CC0 textures and scans (Source/ground_fx/trees.py and rocks.py).
+
+# grassland: two broadleaf kinds and a pine, in groves of one kind
+TTHBroadleaf1    tree   1   1.43
+TTHBroadleaf2    tree   1   1.43
+TTHPine1         tree   1   1.43
+# sand: palms along the coast
+TTHPalm1         tree   2   1.43
+# snow: a pine and a fir
+TTHPine2         tree   3   1.43
+TTHFir1          tree   3   1.43
+# lava: burnt trees
+TTHDeadTree1     tree   4   1.43
+# rocks on every biome: few on flat ground, many on steep slopes and in rocky patches
+TTHRock1         rock   -   2.5    1500
+TTHRock2         rock   -   2.5    1500
+TTHRock3         rock   -   2.5    1500
+TTHRock5         rock   -   4      1500

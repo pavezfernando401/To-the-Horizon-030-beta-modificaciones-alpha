@@ -1,0 +1,22 @@
+{
+  "DisplayName": "TTH Afterburner",
+  "MeshReference": {
+    "Reference": {
+      "Guid": "c92f6a13-7b40-4e8d-a561-2d83f0b7e914",
+      "Name": "TTH Afterburner"
+    },
+    "IsValidReference": true
+  },
+  "MaterialReference": {
+    "Reference": {
+      "Guid": "2dbba7ea-61a9-4d76-bcb6-12b927f0ea08",
+      "Name": "advcannon mat"
+    },
+    "IsValidReference": true
+  },
+  "ComponentId": {
+    "Guid": "a4e81d27-3c56-4f09-8b7a-91d2c6e05f48",
+    "Name": "TTH Afterburner"
+  },
+  "Description": "Invisible marker for an afterburner flame. Its forward axis is the direction of the flame. Scale Z = length of the flame in metres, scale X = width in metres, scale Y against X = more or fewer shock diamonds. Paint it to colour the flame. Switch on 'Preview at full power' in the mod options to see the flame while building."
+}

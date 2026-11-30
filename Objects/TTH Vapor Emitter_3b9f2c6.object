@@ -1,0 +1,22 @@
+{
+  "DisplayName": "TTH Vapor Emitter",
+  "MeshReference": {
+    "Reference": {
+      "Guid": "7d1c5b0e-52a4-4c1b-9a63-0f6e2b9d4a11",
+      "Name": "TTH Vapor Emitter"
+    },
+    "IsValidReference": true
+  },
+  "MaterialReference": {
+    "Reference": {
+      "Guid": "2dbba7ea-61a9-4d76-bcb6-12b927f0ea08",
+      "Name": "advcannon mat"
+    },
+    "IsValidReference": true
+  },
+  "ComponentId": {
+    "Guid": "3b9f2c64-8e17-4d5a-b0c2-6a41e7d90f35",
+    "Name": "TTH Vapor Emitter"
+  },
+  "Description": "Marks a spot where maneuver vapor comes from. Place it with the decoration editor; its scale sets the thickness of the vapor."
+}

@@ -1,0 +1,26 @@
+{
+  "FilenameOrUrl": "TTH Vapor Emitter.obj",
+  "Source": 0,
+  "AlternateMeshForCollisions": {
+    "Reference": {
+      "Guid": "00000000-0000-0000-0000-000000000000",
+      "Name": ""
+    },
+    "IsValidReference": false
+  },
+  "DefaultMaterialForDisplayReference": {
+    "Reference": {
+      "Guid": "00000000-0000-0000-0000-000000000000",
+      "Name": ""
+    },
+    "IsValidReference": false
+  },
+  "XImportScaleFactor": 1.0,
+  "YImportScaleFactor": 1.0,
+  "ZImportScaleFactor": 1.0,
+  "ComponentId": {
+    "Guid": "7d1c5b0e-52a4-4c1b-9a63-0f6e2b9d4a11",
+    "Name": "TTH Vapor Emitter"
+  },
+  "Description": "Marks a spot where maneuver vapor comes from. Place it with the decoration editor; its scale sets the thickness of the vapor."
+}
